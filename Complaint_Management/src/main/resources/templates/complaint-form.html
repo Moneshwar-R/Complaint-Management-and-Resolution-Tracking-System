@@ -3,56 +3,109 @@
 <head>
     <title>New Complaint - Complaint Management</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <nav class="navbar navbar-expand-lg navbar-modern animate-fadeInDown">
         <div class="container">
-            <a class="navbar-brand" href="/dashboard">Complaint Management</a>
+            <a class="navbar-brand" href="/dashboard">
+                <i class="fas fa-shield-alt me-2"></i>Complaint Management
+            </a>
             <div class="navbar-nav ms-auto">
-                <a class="nav-link" href="/dashboard">Dashboard</a>
+                <a class="nav-link" href="/dashboard">
+                    <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                </a>
                 <form method="post" action="/logout" style="display: inline;">
                     <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
-                    <button type="submit" class="btn btn-link nav-link" style="border: none; background: none; color: rgba(255,255,255,.55);">Logout</button>
+                    <button type="submit" class="btn btn-link nav-link" style="border: none; background: none; color: rgba(255,255,255,.9);">
+                        <i class="fas fa-sign-out-alt me-1"></i>Logout
+                    </button>
                 </form>
             </div>
         </div>
     </nav>
 
-    <div class="container mt-4">
-        <div class="row justify-content-center">
-            <div class="col-md-8">
-                <div class="card">
-                    <div class="card-header">
-                        <h3>Submit New Complaint</h3>
+    <div class="page-container">
+        <div class="container mt-4">
+            <div class="row justify-content-center">
+                <div class="col-md-10">
+                    <div class="text-center mb-4 animate-fadeInDown">
+                        <i class="fas fa-file-alt fa-3x text-primary mb-3 animate-pulse"></i>
+                        <h1 class="h2 text-dark fw-bold">Submit New Complaint</h1>
+                        <p class="text-muted">Help us resolve your concerns efficiently</p>
                     </div>
-                    <div class="card-body">
-                        <form th:action="@{/complaint/new}" th:object="${complaint}" method="post">
-                            <div class="mb-3">
-                                <label for="title" class="form-label">Title</label>
-                                <input type="text" class="form-control" th:field="*{title}" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="category" class="form-label">Category</label>
-                                <select class="form-control" th:field="*{category}" required>
-                                    <option value="ACADEMIC">Academic</option>
-                                    <option value="INFRASTRUCTURE">Infrastructure</option>
-                                    <option value="HARASSMENT">Harassment</option>
-                                    <option value="TECHNICAL">Technical</option>
-                                    <option value="ADMINISTRATIVE">Administrative</option>
-                                    <option value="OTHER">Other</option>
-                                </select>
-                            </div>
-                            <div class="mb-3">
-                                <label for="description" class="form-label">Description</label>
-                                <textarea class="form-control" th:field="*{description}" rows="5" required></textarea>
-                            </div>
-                            <button type="submit" class="btn btn-primary">Submit Complaint</button>
-                            <a href="/dashboard" class="btn btn-secondary">Cancel</a>
-                        </form>
+                    <div class="card card-modern animate-fadeInUp">
+                        <div class="card-header card-header-modern text-center">
+                            <h3 class="mb-0"><i class="fas fa-plus-circle me-2"></i>New Complaint</h3>
+                        </div>
+                        <div class="card-body card-body-modern">
+                            <form th:action="@{/complaint/new}" th:object="${complaint}" method="post" class="animate-slideInRight">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <div class="mb-4">
+                                            <label for="title" class="form-label form-label-modern">
+                                                <i class="fas fa-heading me-2"></i>Complaint Title
+                                            </label>
+                                            <input type="text" class="form-control form-control-modern" th:field="*{title}" required placeholder="Brief description of your complaint">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="mb-4">
+                                            <label for="category" class="form-label form-label-modern">
+                                                <i class="fas fa-tags me-2"></i>Category
+                                            </label>
+                                            <select class="form-control form-control-modern" th:field="*{category}" required>
+                                                <option value="">Select category</option>
+                                                <option value="ACADEMIC">📚 Academic</option>
+                                                <option value="INFRASTRUCTURE">🏢 Infrastructure</option>
+                                                <option value="HARASSMENT">⚠️ Harassment</option>
+                                                <option value="TECHNICAL">💻 Technical</option>
+                                                <option value="ADMINISTRATIVE">📋 Administrative</option>
+                                                <option value="OTHER">📝 Other</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="description" class="form-label form-label-modern">
+                                        <i class="fas fa-align-left me-2"></i>Detailed Description
+                                    </label>
+                                    <textarea class="form-control form-control-modern" th:field="*{description}" rows="6" required placeholder="Please provide detailed information about your complaint. Include relevant dates, locations, and any other pertinent details."></textarea>
+                                    <div class="form-text text-muted mt-2">
+                                        <i class="fas fa-info-circle me-1"></i>The more details you provide, the better we can assist you.
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-3 justify-content-center">
+                                    <button type="submit" class="btn btn-success-modern btn-modern px-4">
+                                        <i class="fas fa-paper-plane me-2"></i>Submit Complaint
+                                    </button>
+                                    <a href="/dashboard" class="btn btn-outline-secondary btn-modern px-4">
+                                        <i class="fas fa-times me-2"></i>Cancel
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <!-- Help Section -->
+                    <div class="card card-modern mt-4 animate-slideInLeft">
+                        <div class="card-body text-center">
+                            <h5 class="text-primary mb-3">
+                                <i class="fas fa-question-circle me-2"></i>Need Help?
+                            </h5>
+                            <p class="text-muted mb-0">
+                                If you're unsure about which category to select or need assistance, 
+                                please contact our support team at <strong>support@example.com</strong>
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/animations.js"></script>
 </body>
 </html>

@@ -3,74 +3,126 @@
 <head>
     <title>Dashboard - Complaint Management</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <nav class="navbar navbar-expand-lg navbar-modern animate-fadeInDown">
         <div class="container">
-            <a class="navbar-brand" href="/dashboard">Complaint Management</a>
+            <a class="navbar-brand" href="/dashboard">
+                <i class="fas fa-shield-alt me-2"></i>Complaint Management
+            </a>
             <div class="navbar-nav ms-auto">
-                <span class="navbar-text me-3" th:text="'Welcome, ' + ${user.fullName}"></span>
+                <span class="navbar-text me-3">
+                    <i class="fas fa-user-circle me-2"></i>Welcome, <span th:text="${user.fullName}"></span>
+                </span>
                 <form method="post" action="/logout" style="display: inline;">
                     <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
-                    <button type="submit" class="btn btn-link nav-link" style="border: none; background: none; color: rgba(255,255,255,.55);">Logout</button>
+                    <button type="submit" class="btn btn-link nav-link" style="border: none; background: none; color: rgba(255,255,255,.9);">
+                        <i class="fas fa-sign-out-alt me-1"></i>Logout
+                    </button>
                 </form>
             </div>
         </div>
     </nav>
 
-    <div class="container mt-4">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2>Dashboard</h2>
-            <div>
-                <a th:if="${user.role != T(com.example.Complaint_Management.entity.User.Role).ADMIN}" href="/complaint/new" class="btn btn-primary">New Complaint</a>
-                <a th:if="${user.role == T(com.example.Complaint_Management.entity.User.Role).ADMIN}" href="/admin/complaints" class="btn btn-success">Manage All Complaints</a>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="card-header">
-                <h5 th:text="${user.role == T(com.example.Complaint_Management.entity.User.Role).ADMIN ? 'All Complaints' : 
-                              user.role == T(com.example.Complaint_Management.entity.User.Role).STAFF ? 'Assigned Complaints' : 'My Complaints'}"></h5>
-            </div>
-            <div class="card-body">
-                <div th:if="${#lists.isEmpty(complaints)}" class="text-center text-muted">
-                    No complaints found.
+    <div class="page-container">
+        <div class="container mt-4">
+            <div class="d-flex justify-content-between align-items-center mb-4 animate-slideInLeft">
+                <div>
+                    <h2 class="text-dark fw-bold mb-1">
+                        <i class="fas fa-tachometer-alt me-2 text-primary"></i>Dashboard
+                    </h2>
+                    <p class="text-muted mb-0">Manage your complaints efficiently</p>
                 </div>
-                <div th:unless="${#lists.isEmpty(complaints)}">
-                    <table class="table table-striped">
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Title</th>
-                                <th>Category</th>
-                                <th>Status</th>
-                                <th>Created</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr th:each="complaint : ${complaints}">
-                                <td th:text="${complaint.id}"></td>
-                                <td th:text="${complaint.title}"></td>
-                                <td th:text="${complaint.category}"></td>
-                                <td>
-                                    <span class="badge" 
-                                          th:classappend="${complaint.status == T(com.example.Complaint_Management.entity.Complaint.Status).PENDING ? 'bg-warning' : 
-                                                          complaint.status == T(com.example.Complaint_Management.entity.Complaint.Status).ASSIGNED ? 'bg-info' :
-                                                          complaint.status == T(com.example.Complaint_Management.entity.Complaint.Status).IN_PROGRESS ? 'bg-primary' :
-                                                          complaint.status == T(com.example.Complaint_Management.entity.Complaint.Status).RESOLVED ? 'bg-success' : 'bg-secondary'}"
-                                          th:text="${complaint.status}"></span>
-                                </td>
-                                <td th:text="${#temporals.format(complaint.createdAt, 'dd-MM-yyyy HH:mm')}"></td>
-                                <td>
-                                    <a th:href="@{/complaint/{id}(id=${complaint.id})}" class="btn btn-sm btn-outline-primary">View</a>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div class="animate-slideInRight">
+                    <a th:if="${user.role != T(com.example.Complaint_Management.entity.User.Role).ADMIN}" 
+                       href="/complaint/new" 
+                       class="btn btn-primary-modern btn-modern me-2">
+                        <i class="fas fa-plus me-2"></i>New Complaint
+                    </a>
+                    <a th:if="${user.role == T(com.example.Complaint_Management.entity.User.Role).ADMIN}" 
+                       href="/admin/complaints" 
+                       class="btn btn-success-modern btn-modern">
+                        <i class="fas fa-cogs me-2"></i>Manage All
+                    </a>
+                </div>
+            </div>
+
+            <div class="card card-modern animate-fadeInUp">
+                <div class="card-header card-header-modern">
+                    <h5 class="mb-0">
+                        <i class="fas fa-list-alt me-2"></i>
+                        <span th:text="${user.role == T(com.example.Complaint_Management.entity.User.Role).ADMIN ? 'All Complaints' : 
+                                      user.role == T(com.example.Complaint_Management.entity.User.Role).STAFF ? 'Assigned Complaints' : 'My Complaints'}"></span>
+                    </h5>
+                </div>
+                <div class="card-body card-body-modern">
+                    <div th:if="${#lists.isEmpty(complaints)}" class="text-center text-muted py-5 animate-bounce">
+                        <i class="fas fa-inbox fa-3x mb-3 text-muted"></i>
+                        <h5>No complaints found</h5>
+                        <p>Start by creating your first complaint</p>
+                    </div>
+                    <div th:unless="${#lists.isEmpty(complaints)}">
+                        <div class="table-responsive">
+                            <table class="table table-modern">
+                                <thead>
+                                    <tr>
+                                        <th><i class="fas fa-hashtag me-2"></i>ID</th>
+                                        <th><i class="fas fa-heading me-2"></i>Title</th>
+                                        <th><i class="fas fa-tags me-2"></i>Category</th>
+                                        <th><i class="fas fa-flag me-2"></i>Status</th>
+                                        <th><i class="fas fa-calendar me-2"></i>Created</th>
+                                        <th><i class="fas fa-cog me-2"></i>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="complaint : ${complaints}" class="animate-slideInLeft">
+                                        <td class="fw-bold text-primary" th:text="'#' + ${complaint.id}"></td>
+                                        <td th:text="${complaint.title}"></td>
+                                        <td>
+                                            <span class="badge badge-modern bg-secondary" th:text="${complaint.category}"></span>
+                                        </td>
+                                        <td>
+                                            <span class="badge badge-modern" 
+                                                  th:classappend="${complaint.status == T(com.example.Complaint_Management.entity.Complaint.Status).PENDING ? 'status-pending' : 
+                                                                  complaint.status == T(com.example.Complaint_Management.entity.Complaint.Status).ASSIGNED ? 'bg-info' :
+                                                                  complaint.status == T(com.example.Complaint_Management.entity.Complaint.Status).IN_PROGRESS ? 'status-in-progress' :
+                                                                  complaint.status == T(com.example.Complaint_Management.entity.Complaint.Status).RESOLVED ? 'status-resolved' : 'bg-secondary'}"
+                                                  th:text="${complaint.status}"></span>
+                                        </td>
+                                        <td>
+                                            <small class="text-muted">
+                                                <i class="fas fa-clock me-1"></i>
+                                                <span th:text="${#temporals.format(complaint.createdAt, 'dd-MM-yyyy HH:mm')}"></span>
+                                            </small>
+                                        </td>
+                                        <td>
+                                            <a th:href="@{/complaint/{id}(id=${complaint.id})}" 
+                                               class="btn btn-sm btn-primary-modern btn-modern">
+                                                <i class="fas fa-eye me-1"></i>View
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
+    
+    <!-- Floating Action Button -->
+    <a th:if="${user.role != T(com.example.Complaint_Management.entity.User.Role).ADMIN}" 
+       href="/complaint/new" 
+       class="fab animate-pulse" 
+       title="New Complaint">
+        <i class="fas fa-plus"></i>
+    </a>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/animations.js"></script>
 </body>
 </html>
